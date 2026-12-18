@@ -7,7 +7,7 @@ local bit = require("bit")
 
 local NAMESPACE = api.nvim_create_namespace("git-conflict")
 local AUGROUP = "GitConflict"
-local PRIORITY = vim.highlight.priorities.user
+local PRIORITY = vim.hl.priorities.user
 
 local CURRENT_HL = "GitConflictCurrent"
 local INCOMING_HL = "GitConflictIncoming"
