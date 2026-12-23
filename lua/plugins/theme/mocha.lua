@@ -7,6 +7,21 @@ return {
             flavour = "mocha",
             transparent_background = true,
             dim_inactive = { enabled = false },
+            auto_integrations = false,
+            integrations = {
+                aerial = true,
+                blink_cmp = { enabled = true, style = "bordered" },
+                fidget = true,
+                fzf = true,
+                gitsigns = true,
+                illuminate = { enabled = true, lsp = false },
+                leap = true,
+                neotree = true,
+                render_markdown = true,
+                snacks = true,
+                ufo = true,
+                which_key = true,
+            },
         })
         vim.cmd.colorscheme("catppuccin")
 

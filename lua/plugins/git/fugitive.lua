@@ -1,6 +1,9 @@
 return {
     "tpope/vim-fugitive",
-    event = "VeryLazy",
+    cmd = { "Git", "G", "Gdiffsplit", "Gvdiffsplit", "Gread", "Gwrite", "Ggrep", "GMove", "GDelete", "GBrowse" },
+    keys = {
+        { "<leader>w", desc = "Git Blame Toggle" },
+    },
     config = function()
         local rikka = require("rikka")
 

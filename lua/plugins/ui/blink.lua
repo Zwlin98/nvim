@@ -1,5 +1,6 @@
 return {
     "saghen/blink.cmp",
+    event = { "InsertEnter", "CmdlineEnter" },
 
     -- use a release tag to download pre-built binaries
     version = "1.*",

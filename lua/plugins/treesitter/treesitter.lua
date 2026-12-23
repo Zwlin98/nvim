@@ -3,11 +3,13 @@ return {
     lazy = false,
     build = ":TSUpdate",
     config = function()
-        local treesitter = require("nvim-treesitter")
+        local rikka = require("rikka")
 
-        treesitter.install("all", {
-            max_jobs = 4,
-        })
+        rikka.createCommand("TSInstallAll", function()
+            require("nvim-treesitter").install("all", {
+                max_jobs = 4,
+            })
+        end, { desc = "Install all treesitter parsers" })
 
         vim.api.nvim_create_autocmd("FileType", {
             group = vim.api.nvim_create_augroup("treesitter.setup", {}),

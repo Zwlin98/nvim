@@ -1,7 +1,6 @@
 if vim.env.KITTY_SCROLLBACK_NVIM == "true" then
 else
     local rikka = require("rikka")
-    local fzf = require("fzf-lua")
 
     vim.lsp.config("*", {
         root_markers = { ".git" },
@@ -28,11 +27,13 @@ else
             vim.lsp.completion.enable(true, client.id, args.buf, { autotrigger = false })
         end,
         ["textDocument/codeAction"] = function(args)
-            rikka.setBufKeymap(args.buf, "n", "ga", fzf.lsp_code_actions, { desc = "Code Actions" })
+            rikka.setBufKeymap(args.buf, "n", "ga", function()
+                require("fzf-lua").lsp_code_actions()
+            end, { desc = "Code Actions" })
         end,
         ["textDocument/definition"] = function(args)
             rikka.setBufKeymap(args.buf, "n", "gd", function()
-                fzf.lsp_definitions({
+                require("fzf-lua").lsp_definitions({
                     unique_line_items = true,
                 })
             end, { desc = "Check definitions under cursor" })
@@ -41,23 +42,31 @@ else
             vim.lsp.inlay_hint.enable()
         end,
         ["textDocument/implementation"] = function(args)
-            rikka.setBufKeymap(args.buf, "n", "gi", fzf.lsp_implementations, { desc = "Check implementations under cursor" })
+            rikka.setBufKeymap(args.buf, "n", "gi", function()
+                require("fzf-lua").lsp_implementations()
+            end, { desc = "Check implementations under cursor" })
         end,
         ["callHierarchy/incomingCalls"] = function(args)
-            rikka.setBufKeymap(args.buf, "n", "g(", fzf.lsp_incoming_calls, { desc = "Check incoming calls under cursor" })
+            rikka.setBufKeymap(args.buf, "n", "g(", function()
+                require("fzf-lua").lsp_incoming_calls()
+            end, { desc = "Check incoming calls under cursor" })
         end,
         ["callHierarchy/outgoingCalls"] = function(args)
-            rikka.setBufKeymap(args.buf, "n", "g)", fzf.lsp_outgoing_calls, { desc = "Check outgoing calls under cursor" })
+            rikka.setBufKeymap(args.buf, "n", "g)", function()
+                require("fzf-lua").lsp_outgoing_calls()
+            end, { desc = "Check outgoing calls under cursor" })
         end,
         ["textDocument/documentSymbol"] = function(args)
-            rikka.setBufKeymap(args.buf, "n", "gs", fzf.lsp_document_symbols, { desc = "Document Symbols" })
+            rikka.setBufKeymap(args.buf, "n", "gs", function()
+                require("fzf-lua").lsp_document_symbols()
+            end, { desc = "Document Symbols" })
         end,
         ["textDocument/rename"] = function(args)
             rikka.setBufKeymap(args.buf, "n", "<space>r", vim.lsp.buf.rename, { desc = "Rename" })
         end,
         ["textDocument/references"] = function(args)
             rikka.setBufKeymap(args.buf, "n", "gr", function()
-                fzf.lsp_references({
+                require("fzf-lua").lsp_references({
                     ignore_current_line = true,
                 })
             end, { desc = "Check references under cursor" })

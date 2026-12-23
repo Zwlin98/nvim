@@ -1,6 +1,147 @@
 return {
     "ibhagwan/fzf-lua",
+    cmd = "FzfLua",
     dependencies = { "nvim-tree/nvim-web-devicons" },
+    init = function()
+        ---@diagnostic disable-next-line: duplicate-set-field
+        vim.ui.select = function(...)
+            require("fzf-lua").register_ui_select()
+            return vim.ui.select(...)
+        end
+    end,
+    keys = {
+        {
+            "<M-p>",
+            function()
+                require("fzf-lua").builtin()
+            end,
+            desc = "FzfLua builtin",
+        },
+        {
+            "<M-e>",
+            function()
+                require("fzf-lua").files()
+            end,
+            desc = "Find Files with fzf",
+        },
+        {
+            "<M-r>",
+            function()
+                require("fzf-lua").buffers()
+            end,
+            desc = "Find Buffers with fzf",
+        },
+        {
+            "<M-t>",
+            function()
+                require("fzf-lua").tabs()
+            end,
+            desc = "Find Tabs with fzf",
+        },
+        {
+            "<M-`>",
+            function()
+                require("fzf-lua").lsp_document_symbols()
+            end,
+            desc = "Document Symbols(FzfLua)",
+        },
+        {
+            "<M-s>",
+            function()
+                require("fzf-lua").blines()
+            end,
+            desc = "Fzf current buffer lines",
+        },
+        {
+            "<M-s>",
+            function()
+                local vstart, vend = require("rikka").getCurrentSelectionRange()
+                require("fzf-lua").blines({ start_line = vstart, end_line = vend })
+            end,
+            mode = "v",
+            desc = "Fzf current buffer lines",
+        },
+        {
+            "?",
+            function()
+                require("fzf-lua").grep_curbuf({ search = require("rikka").getCurrentWord() })
+            end,
+            desc = "Grep word in current buffer",
+        },
+        {
+            "?",
+            function()
+                require("fzf-lua").grep_curbuf({ search = require("rikka").getVisualSelection() })
+            end,
+            mode = "v",
+            desc = "Grep visual selection in current buffer",
+        },
+        {
+            "<M-g>",
+            function()
+                require("fzf-lua").grep_cword()
+            end,
+            desc = "Grep Cword",
+        },
+        {
+            "<M-g>",
+            function()
+                require("fzf-lua").grep_visual()
+            end,
+            mode = "v",
+            desc = "Grep visual selection",
+        },
+        {
+            "<C-h>",
+            function()
+                require("fzf-lua").git_bcommits({
+                    winopts = {
+                        height = 0.9,
+                        preview = {
+                            layout = "vertical",
+                            vertical = "up:70%",
+                        },
+                    },
+                })
+            end,
+            desc = "FzfLua Git file Commits history",
+        },
+        {
+            "gf",
+            function()
+                require("fzf-lua").files({ query = require("rikka").getCurrentWord() })
+            end,
+            desc = "FzfLua Goto file",
+        },
+        {
+            "gq",
+            function()
+                require("fzf-lua").diagnostics_document()
+            end,
+            desc = "FzfLua Document Diagnostics",
+        },
+        {
+            "<M-z>",
+            function()
+                require("fzf-lua").jumps()
+            end,
+            desc = "FzfLua Jumplist",
+        },
+        {
+            "<M-f>",
+            function()
+                require("fzf-lua").live_grep_native()
+            end,
+            desc = "FzfLua Live Grep",
+        },
+        {
+            "<C-.>",
+            function()
+                require("fzf-lua").resume()
+            end,
+            desc = "Fzflua resume last command/query",
+        },
+    },
     config = function()
         local fzf = require("fzf-lua")
         local fzfPath = require("fzf-lua.path")
@@ -190,55 +331,5 @@ return {
         })
 
         fzf.register_ui_select()
-
-        rikka.setKeymap("n", "<M-p>", fzf.builtin, { desc = "FzfLua builtin" })
-        rikka.setKeymap("n", "<M-e>", fzf.files, { desc = "Find Files with fzf" })
-        rikka.setKeymap("n", "<M-r>", fzf.buffers, { desc = "Find Buffers with fzf" })
-        rikka.setKeymap("n", "<M-t>", fzf.tabs, { desc = "Find Tabs with fzf" })
-
-        rikka.setKeymap("n", "<M-`>", fzf.lsp_document_symbols, { desc = "Document Symbols(FzfLua)" })
-
-        rikka.setKeymap("n", "<M-s>", fzf.blines, { desc = "Fzf current buffer lines" })
-
-        rikka.setKeymap("v", "<M-s>", function()
-            local vstart, vend = rikka.getCurrentSelectionRange()
-            fzf.blines({ start_line = vstart, end_line = vend })
-        end, { desc = "Fzf current buffer lines" })
-
-        rikka.setKeymap("n", "?", function()
-            fzf.grep_curbuf({ search = rikka.getCurrentWord() })
-        end, { desc = "Grep word in current buffer" })
-
-        rikka.setKeymap("v", "?", function()
-            fzf.grep_curbuf({ search = rikka.getVisualSelection() })
-        end, { desc = "Grep visual selection in current buffer" })
-
-        rikka.setKeymap("n", "<M-g>", fzf.grep_cword, { desc = "Grep Cword" })
-
-        rikka.setKeymap("v", "<M-g>", fzf.grep_visual, { desc = "Grep visual selection" })
-
-        rikka.setKeymap("n", "<C-h>", function()
-            fzf.git_bcommits({
-                winopts = {
-                    height = 0.9,
-                    preview = {
-                        layout = "vertical",
-                        vertical = "up:70%",
-                    },
-                },
-            })
-        end, { desc = "FzfLua Git file Commits history" })
-
-        rikka.setKeymap("n", "gf", function()
-            fzf.files({ query = rikka.getCurrentWord() })
-        end, { desc = "FzfLua Goto file" })
-
-        rikka.setKeymap("n", "gq", fzf.diagnostics_document, { desc = "FzfLua Document Diagnostics" }) -- goto error
-
-        rikka.setKeymap("n", "<M-z>", fzf.jumps, { desc = "FzfLua Jumplist" })
-
-        rikka.setKeymap("n", "<M-f>", fzf.live_grep_native, { desc = "FzfLua Live Grep" })
-
-        rikka.setKeymap("n", "<C-.>", fzf.resume, { desc = "Fzflua resume last command/query" })
     end,
 }

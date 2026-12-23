@@ -1,5 +1,24 @@
 return {
     "stevearc/conform.nvim",
+    cmd = { "FormatCJK", "ConformInfo" },
+    keys = {
+        {
+            "<space>f",
+            function()
+                require("conform").format({ async = true, lsp_fallback = true })
+            end,
+            mode = "n",
+            desc = "Format Documents",
+        },
+        {
+            "<space>f",
+            function()
+                require("conform").format({ async = true, lsp_fallback = true })
+            end,
+            mode = "v",
+            desc = "Format Selection",
+        },
+    },
     config = function()
         local rikka = require("rikka")
         local conform = require("conform")
@@ -30,10 +49,6 @@ return {
 
         conform.setup(opts)
 
-        local function format()
-            conform.format({ async = true, lsp_fallback = true })
-        end
-
         local function formatCJK(args)
             local range = nil
             if args.count ~= -1 then
@@ -47,8 +62,5 @@ return {
         end
 
         rikka.createCommand("FormatCJK", formatCJK, { desc = "Format CJK Text", range = true })
-
-        rikka.setKeymap("n", "<space>f", format, { desc = "Format Documents" })
-        rikka.setKeymap("v", "<space>f", format, { desc = "Format Selection" })
     end,
 }

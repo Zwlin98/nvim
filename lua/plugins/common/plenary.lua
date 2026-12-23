@@ -1,5 +1,7 @@
 return {
     "nvim-lua/plenary.nvim",
+    lazy = true,
+    cmd = { "ProfileStart", "ProfileStop" },
     config = function()
         local profile = require("plenary.profile")
         local rikka = require("rikka")

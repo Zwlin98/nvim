@@ -54,4 +54,19 @@ require("lazy").setup({
     rocks = {
         enabled = false,
     },
+    performance = {
+        rtp = {
+            disabled_plugins = {
+                "gzip",
+                "matchit",
+                "netrwPlugin",
+                "rplugin",
+                "tarPlugin",
+                "tohtml",
+                "tutor",
+                "zip",
+                "zipPlugin",
+            },
+        },
+    },
 })

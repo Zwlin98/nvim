@@ -1,6 +1,9 @@
 return {
     "akinsho/toggleterm.nvim",
-    event = "VeryLazy",
+    cmd = "ToggleTerm",
+    keys = {
+        { "<C-`>", desc = "Toggle Terminal" },
+    },
     config = function()
         local rikka = require("rikka")
 
@@ -30,6 +33,5 @@ return {
         rikka.setKeymap("n", "<C-`>", function()
             normalTerminal:toggle()
         end, { desc = "Toggle Terminal" })
-
     end,
 }

@@ -2,6 +2,7 @@
 
 return {
     "unblevable/quick-scope",
+    event = "VeryLazy",
     config = function()
         local rikka = require("rikka")
 

@@ -2,7 +2,18 @@ local rikka = require("rikka")
 return {
     "nvim-neo-tree/neo-tree.nvim",
     branch = "v3.x",
-    event = "VeryLazy",
+    cmd = "Neotree",
+    keys = {
+        { "<space>e", "<cmd>Neotree last toggle<CR>", desc = "Open NeoTree" },
+    },
+    init = function()
+        if vim.fn.argc(-1) == 1 then
+            local stat = vim.uv.fs_stat(vim.fn.argv(0))
+            if stat and stat.type == "directory" then
+                require("neo-tree")
+            end
+        end
+    end,
     dependencies = {
         "nvim-lua/plenary.nvim",
         "nvim-tree/nvim-web-devicons", -- not strictly required, but recommended
@@ -109,7 +120,5 @@ return {
         local neotree = require("neo-tree")
 
         neotree.setup(opts)
-
-        rikka.setKeymap("n", "<space>e", ":Neotree last toggle<CR>", { desc = "Open NeoTree" })
     end,
 }

@@ -3,6 +3,7 @@ local rikka = require("rikka")
 return {
     "keaising/im-select.nvim",
     enabled = rikka.isLocal,
+    event = "VeryLazy",
     config = function()
         local cmd = "macism"
         local default_im_select = "com.apple.keylayout.ABC"
@@ -23,7 +24,7 @@ return {
             default_command = cmd,
 
             -- Restore the default input method state when the following events are triggered
-            set_default_events = { "VimEnter", "FocusGained", "InsertLeave", "CmdlineLeave" },
+            set_default_events = { "FocusGained", "InsertLeave", "CmdlineLeave" },
 
             -- Restore the previous used input method state when the following events are triggered
             -- if you don't want to restore previous used im in Insert mode,
@@ -36,5 +37,9 @@ return {
             -- Async run `default_command` to switch IM or not
             async_switch_im = true,
         })
+
+        if vim.fn.executable(cmd) == 1 then
+            vim.system({ cmd, default_im_select })
+        end
     end,
 }

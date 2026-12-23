@@ -1,6 +1,9 @@
 return {
     "stevearc/aerial.nvim",
-    event = "VeryLazy",
+    cmd = { "AerialToggle", "AerialOpen", "AerialNavToggle" },
+    keys = {
+        { "<leader>o", "<CMD>AerialToggle<CR>", desc = "Toggle File Outline" },
+    },
     dependencies = {
         "nvim-treesitter/nvim-treesitter",
         "nvim-tree/nvim-web-devicons",
@@ -37,7 +40,5 @@ return {
             disable_max_lines = 20480,
         }
         aerial.setup(opts)
-
-        rikka.setKeymap("n", "<leader>o", "<CMD>AerialToggle<CR>", { desc = "Toggle File Outline" })
     end,
 }
